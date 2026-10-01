@@ -128,23 +128,6 @@ export default function AdminLoginPage() {
               </button>
             </form>
 
-            {/* COMPACT DEMO CREDENTIALS */}
-            <div className="mt-8 p-4 rounded-2xl bg-slate-50 border border-slate-100 border-dashed">
-              <div className="flex items-center gap-2 text-indigo-600 text-[9px] font-black uppercase tracking-widest mb-2">
-                <Terminal size={12} />
-                Demo Credentials
-              </div>
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between text-[12px]">
-                  <span className="text-slate-400">User:</span>
-                  <span className="font-mono text-slate-900 font-bold select-all">admin@qicktick.com</span>
-                </div>
-                <div className="flex justify-between text-[12px]">
-                  <span className="text-slate-400">Key:</span>
-                  <span className="font-mono text-slate-900 font-bold select-all">QickTick@123</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
