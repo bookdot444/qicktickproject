@@ -121,13 +121,12 @@ export default function AdminLoginPage() {
               >
                 {loading ? <Loader2 className="animate-spin" size={18} /> : (
                   <>
-                    Sign In
+                    Sign In.
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
             </form>
-
           </div>
         </div>
 
