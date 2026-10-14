@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { HiOutlineVideoCamera } from "react-icons/hi";
 import { FaBoxOpen } from "react-icons/fa"; // ✅ ADD THIS ICON
 import {
@@ -13,18 +12,8 @@ import {
 import { FaUserTie, FaUserFriends, FaTruckMoving, FaPodcast } from "react-icons/fa";
 import { HiOutlineChatAlt2 } from "react-icons/hi";
 
-export default function AdminSidebar() {
-  const [role, setRole] = useState<"admin" | "subadmin" | "loading">("loading");
+export default function AdminSidebar({ role }: { role: "admin" | "subadmin" }) {
   const pathname = usePathname();
-
-  useEffect(() => {
-    const savedRole = localStorage.getItem("user_role");
-    setRole((savedRole as any) || "admin");
-  }, []);
-
-  if (role === "loading") {
-    return <aside className="w-72 h-screen bg-[#0F172A] border-r border-slate-800 animate-pulse" />;
-  }
 
   const isActive = (path: string) => pathname === path;
 
@@ -143,7 +132,8 @@ export default function AdminSidebar() {
       {/* 3. STICKY FOOTER */}
       <div className="flex-none p-6 bg-[#0B1222] border-t border-slate-800/50 shadow-[0_-10px_20px_rgba(0,0,0,0.2)]">
         <button
-          onClick={() => {
+          onClick={async () => {
+            await fetch("/api/admin/logout", { method: "POST" });
             localStorage.clear();
             window.location.href = "/adminlogin";
           }}

@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { createClient } from "@supabase/supabase-js";
 import { Mail, Lock, Loader2, ArrowRight, ShieldCheck, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
@@ -22,21 +16,26 @@ export default function AdminLoginPage() {
     setLoading(true);
     setError("");
 
-    const { data, error: authError } = await supabase
-      .from("admin_users")
-      .select("*")
-      .eq("email", email)
-      .eq("password", password)
-      .single();
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
 
-    if (authError || !data) {
-      setError("Unauthorized: Invalid Credentials");
+      if (!res.ok) {
+        setError(data.error || "Unauthorized: Invalid Credentials");
+        setLoading(false);
+        return;
+      }
+
+      localStorage.setItem("user_role", data.role);
+      window.location.href = "/admin/dashboard";
+    } catch {
+      setError("Something went wrong. Please try again.");
       setLoading(false);
-      return;
     }
-
-    localStorage.setItem("user_role", data.role);
-    window.location.href = data.role === "admin" ? "/admin/dashboard" : "/admin/subadmin-dashboard";
   };
 
   return (
