@@ -22,7 +22,7 @@ export default function Footer() {
 
           {/* Column 1: Brand Info */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block">
+            <Link href="/user" className="inline-block">
               <Image
                 src="/logoBlacl.png"
                 alt="QickTick Logo"
@@ -76,10 +76,10 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5">
                 {[
-                  { name: 'Home', href: '/' },
-                  { name: 'Plans', href: '/plans' },
-                  { name: 'Add Business', href: '/add-business' },
-                  { name: 'Transport', href: '/transport' }
+                  { name: 'Home', href: '/user' },
+                  { name: 'Plans', href: '/user/subscription-plans' },
+                  { name: 'Add Business', href: '/vendorlogin' },
+                  { name: 'Transport', href: '/user/transport' }
                 ].map((item) => (
                   <li key={item.name}>
                     <Link href={item.href} className="text-xs hover:text-amber-400 transition-colors">
@@ -97,10 +97,10 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5">
                 {[
-                  { name: 'Enquiry', href: '/enquiry' },
-                  { name: 'Listing', href: '/listing' },
-                  { name: 'Video Services', href: '/video' },
-                  { name: 'SAMRUDHI COIN ', href: '/help-earn' }
+                  { name: 'Enquiry', href: '/user/enquiry' },
+                  { name: 'Listing', href: '/user/listing' },
+                  { name: 'Video Services', href: '/user/video' },
+                  { name: 'SAMRUDHI COIN ', href: '/user/help' }
                 ].map((item) => (
                   <li key={item.name}>
                     <Link href={item.href} className="text-xs hover:text-amber-400 transition-colors">
