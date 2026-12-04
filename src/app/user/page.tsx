@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import LazyVideo from "@/components/LazyVideo";
 
 // Define types for better type safety (adjust based on your Supabase schema)
 type Podcast = {
@@ -1011,9 +1012,8 @@ export default function Home() {
                                 className="min-w-[280px] md:min-w-[340px] group/card snap-start block"
                             >
                                 <div className="relative h-[200px] md:h-[240px] rounded-[2rem] overflow-hidden shadow-lg bg-gray-200 border-4 border-white transition-all duration-500 group-hover/card:border-yellow-400 group-hover/card:shadow-2xl">
-                                    <video
+                                    <LazyVideo
                                         src={video.video_url}
-                                        autoPlay
                                         muted
                                         loop
                                         playsInline
@@ -1129,6 +1129,8 @@ export default function Home() {
 
                                     <img
                                         src={banner.image_url}
+                                        loading="lazy"
+                                        decoding="async"
                                         alt={banner.title || "Banner"}
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 pointer-events-none"
                                     />
@@ -1412,13 +1414,11 @@ export default function Home() {
                                     >
                                         {/* Video Thumbnail Frame */}
                                         <div className="h-[180px] md:h-[220px] rounded-[2rem] overflow-hidden shadow-md border-4 border-white relative group-hover:shadow-xl transition-all duration-500 bg-black">
-                                            <video
+                                            <LazyVideo
                                                 src={podcast.video_url}
-                                                autoPlay
                                                 muted
                                                 playsInline
                                                 loop
-                                                preload="metadata"
                                                 onMouseEnter={(e) => e.currentTarget.pause()}
                                                 onMouseLeave={(e) => e.currentTarget.play()}
                                                 className="w-full h-full object-cover pointer-events-none"
@@ -1539,9 +1539,8 @@ export default function Home() {
                                             className="group relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-xl border-[6px] border-white bg-black cursor-pointer transition-all duration-700 hover:shadow-red-500/20"
                                         >
 
-                                            <video
+                                            <LazyVideo
                                                 src={inf.media_url}
-                                                autoPlay
                                                 muted
                                                 loop
                                                 playsInline
